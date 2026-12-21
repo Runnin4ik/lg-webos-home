@@ -2,6 +2,12 @@
 
 Guidance for LLM agents working on this repository.
 
+## Root access
+
+Root on the TV is a prerequisite, not something this repo installs: Developer Mode → fetch the key from
+`http://<TV_IP>:9991/webos_rsa` → Homebrew Channel → rooting tool (faultmanager / DejaVuln) → root SSH.
+Full step-by-step guide, including recovery and dev-mode token caveats: **[docs/root.md](docs/root.md)**.
+
 ## What this is
 
 A rooted **LG webOS 4.x TV** mod:

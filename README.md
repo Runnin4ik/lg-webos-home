@@ -30,6 +30,8 @@ Tested on an LG 32LM6370PLA (webOS TV Lite 4.10.2, 658 MB RAM, Qt 5.6.2, node 0.
 
 - Rooted LG TV on **webOS 4.x** with **Homebrew Channel** installed and **root SSH on port 2222**
   (dropbear from HBC, or your own copy in `/var/luna/preferences/webosbrew/dropbear`).
+  Don't have root yet? See **[docs/root.md](docs/root.md)** — Developer Mode, SSH key, HBC and the
+  rooting tools, with recovery steps.
 - A `node` binary on the TV (v0.12.2 works; the bridge is ES5).
 - PC with Node.js 18+ (`npm install` pulls `ssh2`).
 
@@ -153,6 +155,8 @@ device/
     fullhome.qml       the Home screen (Qt 5.6 / QML 2.6)
     install.sh         bind-mount + restart + rollback on failure
     rollback.sh        unmount, remove boot flag, purge snapshots
+docs/
+  root.md              how to get root: Developer Mode, SSH key, HBC, rooting tools, recovery
 tools/
   lib.js               env config + SSH helpers (chunked upload)
   tv.js                probe / root / put / status / reboot
