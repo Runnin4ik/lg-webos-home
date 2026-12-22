@@ -71,8 +71,8 @@ fi
 
 # 6a. LG telemetry/ad debloat: kill + stub the daemons (RAM-only), ~30 s after boot,
 #     only while our Home is mounted (the stock Home wants some of those services).
-if [ -f "$PERSIST/fullhome-ui.enabled" ] && [ -x "$PERSIST/debloat.sh" ]; then
-  ( sleep 30; "$PERSIST/debloat.sh" ) </dev/null >/dev/null 2>&1 &
+if [ -f "$PERSIST/fullhome-ui.enabled" ] && [ -f "$PERSIST/debloat.sh" ]; then
+  ( sleep 30; sh "$PERSIST/debloat.sh" ) </dev/null >/dev/null 2>&1 &
 fi
 
 # 6b. drop stale Home snapshots so the patched QML is what gets restored
@@ -97,14 +97,14 @@ if [ "$(cut -d. -f1 /proc/uptime)" -lt 600 ]; then
   done
 fi
 
-# 9. local bridge (Home QML -> luna-send)
-if [ -x "$PERSIST/home-bridge.js" ]; then
+# 9. local bridge (Home QML -> luna-send). home-bridge.js is 644 on purpose: run it with node.
+if [ -f "$PERSIST/home-bridge.js" ] && command -v node >/dev/null 2>&1; then
   ps -eo args | grep -q "[h]ome-bridge.js" || ( node "$PERSIST/home-bridge.js" </dev/null >/dev/null 2>&1 & )
 fi
 
 echo "webosbrew: swappiness=$(cat /proc/sys/vm/swappiness) hosts_lines=$(wc -l < /etc/hosts)" > /tmp/webosbrew.applied
 
 # 9b. bring our Home to the front after boot (covers the "channels not configured" Live TV screen)
-if [ -x "$PERSIST/home-boot.sh" ]; then
-  ( "$PERSIST/home-boot.sh" </dev/null >/dev/null 2>&1 & )
+if [ -f "$PERSIST/home-boot.sh" ]; then
+  ( sh "$PERSIST/home-boot.sh" </dev/null >/dev/null 2>&1 & )
 fi
